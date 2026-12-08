@@ -41,6 +41,7 @@ jobs:
 
       - name: Upload to Cloud.ru Object Storage
         env:
+          AWS_CA_BUNDLE: ${{ github.workspace }}/.github/certs/globalsign-root-r46.pem
           AWS_ACCESS_KEY_ID: ${{ secrets.CLOUDRU_TENANT_ID }}:${{ secrets.CLOUDRU_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.CLOUDRU_KEY_SECRET }}
           AWS_DEFAULT_REGION: ru-central-1
@@ -51,8 +52,13 @@ jobs:
           --no-progress
 
       - name: Verify deployment
-        run: >-
-          curl --fail --silent --show-error
-          --retry 5 --retry-delay 3 --retry-all-errors
-          https://my-loft-menu.s3-website.cloud.ru/
-          --output /dev/null
+        run: |
+          site=https://my-loft-menu.s3-website.cloud.ru
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors \
+            --cacert .github/certs/globalsign-root-r46.pem \
+            "$site/?deploy=$GITHUB_SHA" --output "$RUNNER_TEMP/my-loft-index.html"
+          grep -Fq 'corkage-notice-price' "$RUNNER_TEMP/my-loft-index.html"
+          curl --fail --silent --show-error --retry 5 --retry-delay 3 --retry-all-errors \
+            --cacert .github/certs/globalsign-root-r46.pem \
+            "$site/assets/promos/corkage.webp?deploy=$GITHUB_SHA" --output "$RUNNER_TEMP/corkage.webp"
+          cmp out/assets/promos/corkage.webp "$RUNNER_TEMP/corkage.webp"
