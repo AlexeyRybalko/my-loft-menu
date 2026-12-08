@@ -987,8 +987,11 @@ export default function MenuClient() {
       <PromoCarousel promotions={promotions} />
 
       <aside className="corkage-notice" aria-label="Пробковый сбор">
-        <p className="corkage-notice-title">Пробковый сбор <strong>350 ₽</strong></p>
-        <p className="corkage-notice-copy">С любых напитков, принесённых с собой.</p>
+        <div className="corkage-notice-text">
+          <p className="corkage-notice-title">Пробковый сбор</p>
+          <p className="corkage-notice-copy">с любых напитков</p>
+        </div>
+        <p className="corkage-notice-price">350 ₽</p>
       </aside>
 
       <div className="categories" aria-label="Меню MY Loft">

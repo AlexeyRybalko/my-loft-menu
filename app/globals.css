@@ -318,32 +318,61 @@ html.is-preloading body { overflow: hidden; }
 .promo-dots button.is-active { background: var(--accent); }
 
 .corkage-notice {
-  width: var(--content-width);
-  max-width: calc(100% - 32px);
-  margin: 0 auto 16px;
-  padding: 14px 16px;
-  border: 1px solid rgba(255, 223, 117, .42);
-  border-radius: 10px;
-  background: rgba(19, 22, 23, .82);
-}
-.corkage-notice-title {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin: 0;
-  color: var(--accent);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.4;
+  gap: 8px;
+  width: min(var(--content-width), 358px);
+  max-width: calc(100% - 32px);
+  min-height: 82px;
+  margin: 0 auto 16px;
+  padding: 10px 24px 10px 19px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 223, 117, .5);
+  border-radius: 15px;
+  background: #000;
 }
-.corkage-notice-title strong { font-weight: 500; white-space: nowrap; }
+.corkage-notice::before {
+  position: absolute;
+  z-index: -1;
+  inset: -17px -1px auto -12px;
+  height: 123px;
+  content: "";
+  opacity: .63;
+  background: url("/assets/promos/corkage.webp") center / cover no-repeat;
+}
+.corkage-notice-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+.corkage-notice-title,
+.corkage-notice-price {
+  margin: 0;
+  color: rgba(255, 255, 255, .7);
+  font-family: "Montserrat Alternates", sans-serif;
+  font-weight: 500;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.corkage-notice-title { font-size: 22px; }
+.corkage-notice-price {
+  color: rgba(255, 223, 117, .7);
+  font-size: 32px;
+}
 .corkage-notice-copy {
-  margin: 6px 0 0;
-  color: rgba(255, 255, 255, .76);
+  margin: 0;
+  color: rgba(255, 255, 255, .6);
   font-size: 14px;
-  line-height: 1.5;
+  font-weight: 300;
+  line-height: 1.15;
+}
+@media (max-width: 374px) {
+  .corkage-notice-title { font-size: 18px; }
+  .corkage-notice-price { font-size: 26px; }
 }
 
 .categories {
@@ -721,6 +750,7 @@ html.is-preloading body { overflow: hidden; }
   .category-nav { padding-inline: 12px; }
   .category-nav button { height: 40px; font-size: 12px; }
   .categories, .promo, .corkage-notice, .footer-actions, .footer, .footer-separator { max-width: calc(100% - 24px); }
+  .corkage-notice { padding-inline: 14px; }
   .category-heading { padding-inline: 12px; }
   .category-panel { padding-inline: 12px; }
   .category-name { gap: 8px; }

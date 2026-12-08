@@ -3,6 +3,7 @@ import "@fontsource/manrope/300.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/montserrat-alternates/300.css";
 import "@fontsource/montserrat-alternates/400.css";
+import "@fontsource/montserrat-alternates/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
