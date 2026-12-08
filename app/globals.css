@@ -737,6 +737,13 @@ html.is-preloading body { overflow: hidden; }
   58%, 100% { transform: translateX(100%); }
 }
 
+@media (min-width: 481px) {
+  body::before {
+    background-color: #232727;
+    background-image: none;
+  }
+}
+
 @media (max-width: 359px) {
   :root { --content-width: calc(100vw - 24px); }
   .category-nav-inner { gap: 5px; }
